@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navdeep Gupta | Offensive Security & VAPT</title>
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#05060d;--panel:#0d1020;--line:#222845;--text:#e6e9ff;--mute:#8d94b8;
+  --g1:#00ffa3;--g2:#00b7ff;--g3:#a24bff;--g4:#ff2e63;
+  --grad:linear-gradient(120deg,var(--g1),var(--g2) 40%,var(--g3) 75%,var(--g4));
+  --rain:rgba(0,255,163,.35);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){--bg:#f3f5ff;--panel:#fff;--line:#d5daf2;--text:#12152b;--mute:#555d82;--rain:rgba(0,120,200,.18)}
+}
+:root[data-theme="light"]{--bg:#f3f5ff;--panel:#fff;--line:#d5daf2;--text:#12152b;--mute:#555d82;--rain:rgba(0,120,200,.18)}
+:root[data-theme="dark"]{--bg:#05060d;--panel:#0d1020;--line:#222845;--text:#e6e9ff;--mute:#8d94b8}
+html{height:auto;scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+.mono{font-family:"JetBrains Mono","Fira Code",ui-monospace,Consolas,monospace}
+#rain{position:fixed;inset:0;z-index:0;opacity:.55;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:200% center}}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 5vw;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .logo{font-weight:700}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:14px;flex-wrap:wrap;justify-content:flex-end}
+nav ul a{color:var(--mute);transition:.2s}
+nav ul a:hover{color:var(--g1)}
+#theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:4px 9px;cursor:pointer}
+section{max-width:1080px;margin:0 auto;padding:90px 5vw 30px}
+h2{font-size:clamp(26px,4vw,36px);margin:0 0 28px}
+h2::before{content:"# ";color:var(--g1);-webkit-text-fill-color:var(--g1)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:110px}
+.tag{color:var(--g1);font-size:14px}
+h1{font-size:clamp(40px,8vw,84px);line-height:1.05;margin:10px 0}
+.role{font-size:clamp(16px,2.4vw,22px);min-height:1.7em;color:var(--mute)}
+.cursor{display:inline-block;width:10px;height:1.1em;background:var(--g1);vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:680px;color:var(--mute);margin:18px 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:11px 22px;border-radius:10px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:.25s}
+.btn.p{background:var(--grad);color:#041018}
+.btn.p:hover{box-shadow:0 0 28px rgba(0,183,255,.5);transform:translateY(-2px)}
+.btn.s{border-color:var(--g2);color:var(--g2)}
+.btn.s:hover{background:rgba(0,183,255,.12);transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:44px}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden;transition:.3s}
+.stat b{font-size:34px;display:block}
+.stat span{color:var(--mute);font-size:13px}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad);opacity:.7}
+.card:hover,.stat:hover{transform:translateY(-4px);border-color:var(--g2);box-shadow:0 10px 36px rgba(0,183,255,.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card h3{margin:6px 0 8px;font-size:18px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chip{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--text);background:rgba(0,183,255,.07);transition:.2s}
+.chip:hover{border-color:var(--g1);color:var(--g1)}
+.tl{border-left:2px solid transparent;border-image:linear-gradient(var(--g1),var(--g3),var(--g4)) 1;padding-left:26px;margin-left:6px}
+.tl .item{position:relative}
+.tl .item::before{content:"";position:absolute;left:-35px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--g1);box-shadow:0 0 14px var(--g1)}
+.when{font-size:13px;color:var(--g2)}
+.tl ul{padding-left:18px;color:var(--mute);margin:12px 0 0}
+.tl li{margin:7px 0}
+.tl li::marker{color:var(--g1)}
+.skill{margin:14px 0}
+.skill .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:9px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.term{background:#02030a;border:1px solid var(--line);border-radius:14px;overflow:hidden;color:#cfe;box-shadow:0 0 40px rgba(162,75,255,.12)}
+.term .top{display:flex;gap:7px;padding:10px 14px;background:#0b0e1c;align-items:center;font-size:12px;color:#8d94b8}
+.term .top i{width:11px;height:11px;border-radius:50%;background:#ff5f56}
+.term .top i:nth-child(2){background:#ffbd2e}.term .top i:nth-child(3){background:#27c93f}
+#out{padding:14px 16px;height:300px;overflow-y:auto;font-size:13.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+#out .c{color:var(--g1)}#out .e{color:var(--g4)}#out .h{color:var(--g2)}
+.inl{display:flex;gap:8px;padding:0 16px 14px;font-size:13.5px;align-items:center}
+.inl span{color:var(--g1);white-space:nowrap}
+#cmd{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit}
+.hint{padding:0 16px 14px;display:flex;gap:8px;flex-wrap:wrap}
+.hint button{background:none;border:1px solid #2a3157;color:#8d94b8;border-radius:6px;padding:3px 9px;font:12px ui-monospace,monospace;cursor:pointer}
+.hint button:hover{color:var(--g1);border-color:var(--g1)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.contact a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;transition:.25s;overflow-wrap:anywhere}
+.contact a:hover{border-color:var(--g3);transform:translateY(-3px);box-shadow:0 0 24px rgba(162,75,255,.25)}
+.contact small{display:block;color:var(--mute)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:50px 5vw 40px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+.glitch{position:relative}
+@media (max-width:720px){nav ul{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas>
+<nav>
+  <a href="#home" class="logo mono g">&lt;navdeep/&gt;</a>
+  <ul class="mono"><li><a href="#about">about</a></li><li><a href="#exp">experience</a></li><li><a href="#skills">skills</a></li><li><a href="#projects">projects</a></li><li><a href="#certs">certs</a></li><li><a href="#shell">shell</a></li><li><a href="#contact">contact</a></li></ul>
+  <button id="theme" title="Toggle theme" aria-label="Toggle theme">◐</button>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <div class="tag mono">root@navdeep:~# whoami</div>
+  <h1><span class="g">Navdeep Gupta</span></h1>
+  <div class="role mono"><span id="typed"></span><span class="cursor"></span></div>
+  <p class="lead">I break web apps and APIs, with permission, so they can be fixed. B.Sc. Computer Science, six months of live client VAPT work, and a habit of building my own security tools.</p>
+  <div class="btns">
+    <a class="btn p" href="#contact">Hire me</a>
+    <a class="btn s" href="#shell">Try my terminal</a>
+    <a class="btn s" href="https://github.com/navdeep1601" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b class="g" data-n="6">0</b><span>months on-site VAPT internship</span></div>
+    <div class="stat"><b class="g" data-n="4">0</b><span>vuln classes validated on live apps</span></div>
+    <div class="stat"><b class="g" data-n="3">0</b><span>security tools built</span></div>
+    <div class="stat"><b class="g" data-n="4">0</b><span>industry job simulations</span></div>
+  </div>
+</section>
+
+<section id="about" class="rv">
+  <h2 class="g">About</h2>
+  <div class="grid">
+    <div class="card"><h3>Offensive mindset</h3><p>Offensive security professional with hands-on exposure to web and API security testing, reconnaissance, endpoint enumeration, access-control testing and vulnerability validation.</p></div>
+    <div class="card"><h3>Findings that matter</h3><p>Practical findings include IDOR, XSS, SQL injection and sensitive data exposure involving XML deserialization, each written up with impact, evidence and remediation.</p></div>
+    <div class="card"><h3>Looking for</h3><p>Junior Penetration Tester, VAPT Analyst or Application Security roles.</p><div class="chips"><span class="chip">Burp Suite</span><span class="chip">Nmap</span><span class="chip">Kali Linux</span><span class="chip">Python</span></div></div>
+  </div>
+</section>
+
+<section id="exp" class="rv">
+  <h2 class="g">Experience</h2>
+  <div class="tl"><div class="item">
+    <h3 style="margin:0">Cybersecurity &amp; Digital Forensics Intern</h3>
+    <div>Codelancer Cyber Security and Forensics, Nagpur</div>
+    <div class="when mono">Jun 2026 – Dec 2026 · On-site · 6 months</div>
+    <ul>
+      <li>Tested live client web applications and documented IDOR, XSS, SQL injection and sensitive data exposure involving XML deserialization.</li>
+      <li>Ran manual and tool-assisted API and endpoint enumeration; intercepted and manipulated HTTP requests in Burp Suite to assess authentication, authorization and access-control weaknesses.</li>
+      <li>Conducted reconnaissance and OSINT investigations with Kali Linux tools and structured information-gathering methods to support investigative casework.</li>
+      <li>Prepared client-facing security reports covering vulnerability details, impact, supporting evidence and remediation guidance.</li>
+      <li>Supported a law-enforcement engagement with forensic data extraction on three mobile devices, following evidence-handling and chain-of-custody procedures and preparing an evidence certificate under Section 63(4)(c).</li>
+    </ul>
+  </div></div>
+</section>
+
+<section id="skills" class="rv">
+  <h2 class="g">Offensive Arsenal</h2>
+  <div class="grid">
+    <div class="card"><h3>Web application testing</h3><div class="chips"><span class="chip">Manual testing</span><span class="chip">OWASP Top 10</span><span class="chip">SQLi</span><span class="chip">XSS</span><span class="chip">IDOR</span><span class="chip">AuthN / AuthZ testing</span></div></div>
+    <div class="card"><h3>API security</h3><div class="chips"><span class="chip">Endpoint enumeration</span><span class="chip">Access-control testing</span><span class="chip">IDOR / BOLA</span><span class="chip">Request manipulation</span></div></div>
+    <div class="card"><h3>Reconnaissance</h3><div class="chips"><span class="chip">Nmap</span><span class="chip">Gobuster</span><span class="chip">Katana</span><span class="chip">Subfinder</span><span class="chip">Subzy</span><span class="chip">OSINT</span><span class="chip">Attack-surface discovery</span></div></div>
+    <div class="card"><h3>Tools &amp; platforms</h3><div class="chips"><span class="chip">Burp Suite</span><span class="chip">OWASP ZAP</span><span class="chip">Metasploit</span><span class="chip">Wireshark</span><span class="chip">WPScan</span><span class="chip">Kali Linux</span></div></div>
+    <div class="card"><h3>Scripting &amp; fundamentals</h3><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">JavaScript</span><span class="chip">TCP/IP</span><span class="chip">DNS</span><span class="chip">HTTP/HTTPS</span><span class="chip">SSH</span></div></div>
+    <div class="card"><h3>Reporting</h3><div class="chips"><span class="chip">Finding validation</span><span class="chip">PoC evidence</span><span class="chip">Impact assessment</span><span class="chip">Remediation advice</span></div></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Focus areas</h3>
+    <div class="skill"><div class="row mono"><span>Web &amp; API pentesting</span><span>core</span></div><div class="bar"><i data-w="88"></i></div></div>
+    <div class="skill"><div class="row mono"><span>Recon &amp; OSINT</span><span>strong</span></div><div class="bar"><i data-w="82"></i></div></div>
+    <div class="skill"><div class="row mono"><span>Reporting</span><span>strong</span></div><div class="bar"><i data-w="80"></i></div></div>
+    <div class="skill"><div class="row mono"><span>Tooling in Python</span><span>growing</span></div><div class="bar"><i data-w="65"></i></div></div>
+    <div class="skill"><div class="row mono"><span>Digital forensics</span><span>growing</span></div><div class="bar"><i data-w="60"></i></div></div>
+  </div>
+</section>
+
+<section id="projects" class="rv">
+  <h2 class="g">Security Projects</h2>
+  <div class="grid">
+    <div class="card"><div class="tag mono">./portscan.py</div><h3>Multithreaded TCP Port Scanner</h3><p>Python scanner that speeds up TCP port reconnaissance and identifies reachable services during authorized testing.</p><div class="chips"><span class="chip">Python</span><span class="chip">Threading</span><span class="chip">Recon</span></div></div>
+    <div class="card"><div class="tag mono">./phishdetect</div><h3>Heuristic Phishing URL Detection Engine</h3><p>URL analysis engine that combines blacklist comparison with suspicious-pattern heuristics to flag potentially malicious links.</p><div class="chips"><span class="chip">Python</span><span class="chip">Heuristics</span><span class="chip">Blacklists</span></div></div>
+    <div class="card"><div class="tag mono">./aegis-siem</div><h3>AegisSIEM: Mini SIEM &amp; Sentinel IDS</h3><p>SSH and Apache log ingestion with rule-based detection, MITRE ATT&amp;CK mapping and a Flask dashboard, plus a companion network intrusion detection system.</p><div class="chips"><span class="chip">Flask</span><span class="chip">MITRE ATT&amp;CK</span><span class="chip">IDS</span><span class="chip">Log analysis</span></div></div>
+  </div>
+</section>
+
+<section id="certs" class="rv">
+  <h2 class="g">Certs, Simulations &amp; Education</h2>
+  <div class="grid">
+    <div class="card"><h3>Certifications &amp; learning</h3><p>EC-Council: Ethical Hacking Essentials (EHE)<br>Python Programming: Great Learning<br>Microsoft Security &amp; Cloud Architecture paths: Zero Trust, MCRA, Cloud Adoption Framework, Ransomware Resiliency</p></div>
+    <div class="card"><h3>Job simulations (Forage)</h3><p><b>Tata</b>, Dec 2025: IAM strategy and custom IAM design<br><b>Deloitte</b>, Apr 2026: consulting-style cyber tasks<br><b>Telstra</b>, Jan 2024: malware response and incident postmortem<br><b>Mastercard</b>, Jan 2024: phishing simulation analysis</p></div>
+    <div class="card"><h3>Education</h3><p><b>B.Sc. Computer Science</b><br>GH Raisoni University, Saikheda (Nagpur Campus)<br><span class="mono" style="color:var(--g2)">2023 – 2026</span></p></div>
+  </div>
+</section>
+
+<section id="shell" class="rv">
+  <h2 class="g">Interactive Shell</h2>
+  <div class="term">
+    <div class="top mono"><i></i><i></i><i></i><span style="margin-left:8px">navdeep@kali: ~</span></div>
+    <div id="out" class="mono"></div>
+    <div class="inl mono"><span>root@navdeep:~#</span><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="type help"></div>
+    <div class="hint"><button>help</button><button>whoami</button><button>skills</button><button>projects</button><button>nmap navdeep</button><button>contact</button><button>clear</button></div>
+  </div>
+</section>
+
+<section id="contact" class="rv">
+  <h2 class="g">Contact</h2>
+  <div class="contact">
+    <a href="mailto:navdeepgupta792@gmail.com"><small class="mono">email</small>navdeepgupta792@gmail.com</a>
+    <a href="https://linkedin.com/in/navdeep-gupta" target="_blank" rel="noopener"><small class="mono">linkedin</small>linkedin.com/in/navdeep-gupta</a>
+    <a href="https://github.com/navdeep1601" target="_blank" rel="noopener"><small class="mono">github</small>github.com/navdeep1601</a>
+    <a href="https://tryhackme.com/p/Navdeep1605" target="_blank" rel="noopener"><small class="mono">tryhackme</small>tryhackme.com/p/Navdeep1605</a>
+  </div>
+</section>
+</main>
+<footer class="mono">Nagpur, Maharashtra, India · Hack ethically. Report responsibly.</footer>
+
+<script>
+(function(){
+  // theme toggle
+  var root=document.documentElement;
+  document.getElementById('theme').onclick=function(){
+    var light=getComputedStyle(root).getPropertyValue('--bg').trim()==='#f3f5ff';
+    root.setAttribute('data-theme',light?'dark':'light');
+  };
+
+  // matrix rain
+  var cv=document.getElementById('rain'),cx=cv.getContext('2d'),cols,drops,fs=15;
+  function size(){cv.width=innerWidth;cv.height=innerHeight;cols=Math.ceil(cv.width/fs);drops=Array.from({length:cols},function(){return Math.random()*-50});}
+  size();addEventListener('resize',size);
+  var chars='01{}<>/\\|;:$#ACKSYNPORTSQLIXSSIDOR';
+  function rain(){
+    cx.fillStyle='rgba(5,6,13,.12)';
+    if(getComputedStyle(root).getPropertyValue('--bg').trim()==='#f3f5ff')cx.fillStyle='rgba(243,245,255,.15)';
+    cx.fillRect(0,0,cv.width,cv.height);
+    var g=cx.createLinearGradient(0,0,cv.width,0);
+    g.addColorStop(0,'#00ffa3');g.addColorStop(.5,'#00b7ff');g.addColorStop(1,'#a24bff');
+    cx.fillStyle=g;cx.font=fs+'px monospace';
+    for(var i=0;i<cols;i++){
+      cx.fillText(chars[Math.floor(Math.random()*chars.length)],i*fs,drops[i]*fs);
+      if(drops[i]*fs>cv.height&&Math.random()>.975)drops[i]=0;
+      drops[i]+=.6;
+    }
+  }
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(rain,60);
+
+  // typing effect
+  var roles=['Offensive Security | VAPT','Web & API Penetration Tester','Burp Suite. Nmap. Python. Kali.','Finding IDOR, XSS & SQLi so you don’t have to'];
+  var ri=0,ci=0,del=false,t=document.getElementById('typed');
+  (function type(){
+    var w=roles[ri];
+    t.textContent=w.slice(0,ci);
+    if(!del&&ci<w.length){ci++;setTimeout(type,70)}
+    else if(!del){del=true;setTimeout(type,1500)}
+    else if(ci>0){ci--;setTimeout(type,30)}
+    else{del=false;ri=(ri+1)%roles.length;setTimeout(type,300)}
+  })();
+
+  // reveal, counters, bars
+  function count(el){
+    var n=+el.dataset.n,i=0;
+    var id=setInterval(function(){i++;el.textContent=i;if(i>=n)clearInterval(id)},160);
+  }
+  document.querySelectorAll('.stat b').forEach(function(b){count(b)});
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('on');
+        e.target.querySelectorAll('.bar i').forEach(function(b){b.style.width=b.dataset.w+'%'});
+      }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(s){io.observe(s)});
+
+  // terminal
+  var out=document.getElementById('out'),inp=document.getElementById('cmd'),hist=[],hp=0;
+  function line(txt,cls){
+    var d=document.createElement('div');
+    if(cls)d.className=cls;
+    d.textContent=txt;out.appendChild(d);out.scrollTop=out.scrollHeight;
+  }
+  var C={
+    help:function(){return ['Available commands:','  whoami     who am I','  skills     toolkit overview','  projects   things I built','  experience internship summary','  certs      certifications','  nmap navdeep   scan me :)','  contact    ways to reach me','  clear      wipe the screen']},
+    whoami:function(){return ['Navdeep Gupta | Offensive Security, VAPT, Web & API Pentesting','B.Sc. CS, 6-month on-site VAPT intern, Nagpur, India','Goal: Junior Penetration Tester / VAPT Analyst / AppSec']},
+    skills:function(){return ['web   : OWASP Top 10, SQLi, XSS, IDOR, authN/authZ','api   : enumeration, BOLA/IDOR validation, request tampering','recon : Nmap, Gobuster, Katana, Subfinder, Subzy, OSINT','tools : Burp Suite, ZAP, Metasploit, Wireshark, WPScan','code  : Python, SQL, JavaScript']},
+    projects:function(){return ['[1] Multithreaded TCP Port Scanner (Python)','[2] Heuristic Phishing URL Detection Engine','[3] AegisSIEM: Mini SIEM & Sentinel IDS (Flask, MITRE ATT&CK)']},
+    experience:function(){return ['Codelancer Cyber Security and Forensics, Nagpur','Jun 2026 - Dec 2026 | live client apps, API testing, OSINT, forensics, reporting']},
+    certs:function(){return ['EC-Council Ethical Hacking Essentials (EHE)','Python Programming, Great Learning','Forage simulations: Tata, Deloitte, Telstra, Mastercard']},
+    contact:function(){return ['email    : navdeepgupta792@gmail.com','linkedin : linkedin.com/in/navdeep-gupta','github   : github.com/navdeep1601','thm      : tryhackme.com/p/Navdeep1605']},
+    'nmap navdeep':function(){return ['Starting Nmap against navdeep (authorized, obviously)...','PORT      STATE  SERVICE','22/tcp    open   curiosity','80/tcp    open   web-app-hunting','443/tcp   open   api-fuzzing','1337/tcp  open   always-learning','Nmap done: 1 host up. Weakness found: too much coffee.']}
+  };
+  function run(v){
+    var c=v.trim().toLowerCase();
+    line('root@navdeep:~# '+v,'c');
+    if(!c)return;
+    if(c==='clear'){out.textContent='';return}
+    if(c==='sudo'||c.indexOf('sudo ')===0){line('Nice try. Permission denied: this box is in scope, but you are not root.','e');return}
+    if(C[c])C[c]().forEach(function(l){line(l,'h')});
+    else line('command not found: '+c+' (try help)','e');
+  }
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){hist.push(inp.value);hp=hist.length;run(inp.value);inp.value=''}
+    else if(e.key==='ArrowUp'&&hp>0){hp--;inp.value=hist[hp]}
+    else if(e.key==='ArrowDown'){hp=Math.min(hp+1,hist.length);inp.value=hist[hp]||''}
+  });
+  document.querySelectorAll('.hint button').forEach(function(b){b.onclick=function(){run(b.textContent)}});
+  line('Welcome. Type "help" to see commands.','h');
+})();
+</script>
+</body>
+</html>
